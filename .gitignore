@@ -1,0 +1,30 @@
+## Build results
+bin/
+obj/
+publish/
+publis/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.docstates
+
+## Rider
+.idea/
+
+## NuGet
+*.nupkg
+packages/
+
+## OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Archives
+*.zip
+
+## Icon generator (not part of the project)
+IconGen/
