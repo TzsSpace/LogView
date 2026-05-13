@@ -1,100 +1,96 @@
 # LogViewer
 
-A lightweight, portable Windows log file viewer built with WPF (.NET 8). Designed for developers who need to quickly open, search, and navigate large log files without waiting for them to load into memory.
+一个轻量级、免安装的 Windows 日志文件查看器，基于 WPF (.NET 8) 构建。专为开发者设计，可快速打开、搜索和浏览大型日志文件，无需等待文件全部加载到内存。
 
-## Features
+## 功能特性
 
-- **Large file support** — Memory-mapped file reading, no need to load the entire file into memory
-- **Fast search** — Keyword and regex search with match highlighting
-- **Search extract** — Batch display of all matches with secondary filtering and pagination
-- **Virtual scrolling** — LRU-cached virtualized list for smooth scrolling through millions of lines
-- **Word wrap** — Toggle wrap mode for long lines
-- **Go to line** — Jump to any line number instantly
-- **Drag & drop** — Drop a file onto the window to open it
-- **Multi-language** — Chinese / English UI switching at runtime
-- **Log level colors** — ERROR, WARN, INFO, DEBUG lines are color-coded
-- **Portable** — Self-contained publish, no .NET runtime installation required
+- **大文件支持** — 基于内存映射文件读取，无需将整个文件加载到内存
+- **快速搜索** — 支持关键词和正则表达式搜索，匹配结果高亮显示
+- **搜索提取** — 批量展示所有匹配结果，支持二次筛选和分页浏览
+- **虚拟滚动** — LRU 缓存虚拟化列表，流畅滚动数百万行日志
+- **自动换行** — 可切换长行换行显示模式
+- **跳转行号** — 输入行号即可快速定位
+- **拖拽打开** — 将文件拖拽到窗口即可打开
+- **多语言** — 运行时切换中文 / 英文界面
+- **日志着色** — ERROR、WARN、INFO、DEBUG 行自动着色区分
+- **免安装** — 自包含发布，目标机器无需安装 .NET 运行时
 
-## Screenshots
+## 下载与运行
 
-> Drag and drop or click **Open** to load a log file. Use the toolbar to search, extract matches, toggle options, or jump to a line.
+### 方式一：下载预构建版本
 
-## Download & Run
+从 [Releases](https://github.com/TzsSpace/LogView/releases) 页面下载最新版本，解压后运行 `LogViewer.exe`。
 
-### Option 1: Pre-built Release
+### 方式二：从源码构建
 
-Download the latest release from the [Releases](https://github.com/TzsSpace/LogView/releases) page, extract the ZIP, and run `LogViewer.exe`.
-
-### Option 2: Build from Source
-
-**Prerequisites:** .NET 8 SDK
+**前置条件：** .NET 8 SDK
 
 ```bash
 git clone https://github.com/TzsSpace/LogView.git
 cd LogView
 ```
 
-**Debug run:**
+**调试运行：**
 
 ```bash
 dotnet run
 ```
 
-**Publish self-contained (no .NET runtime needed on target machine):**
+**发布自包含版本（目标机器无需安装 .NET 运行时）：**
 
 ```bash
 dotnet publish -c Release -r win-x64 --self-contained -o ./publish
 ```
 
-Then copy the `publish/` folder to any Windows machine and run `LogViewer.exe`.
+将 `publish/` 文件夹复制到任意 Windows 机器，运行 `LogViewer.exe` 即可。
 
-## Usage
+## 使用说明
 
-| Action | How |
+| 操作 | 方法 |
 |---|---|
-| Open a file | Menu → File → Open, or drag & drop a file onto the window |
-| Search | Type in the search box and press Enter or click **Search** |
-| Navigate results | Click **▲** / **▼** to jump between matches |
-| Extract matches | Click **Extract** to open a batch view of all matches |
-| Regex search | Check the **Regex** checkbox |
-| Case sensitive | Check the **Case** checkbox |
-| Word wrap | Check the **Wrap** checkbox or Menu → View → Word Wrap |
-| Go to line | Enter a line number in the **Go to** box and press Enter |
-| Copy text | Select a line, then Ctrl+C |
-| Fast scroll | Hold Shift + mouse wheel to jump 100 lines at a time |
-| Switch language | Menu → Language → English / 中文 |
+| 打开文件 | 菜单 → 文件 → 打开，或将文件拖拽到窗口 |
+| 搜索 | 在搜索框输入关键词后按回车或点击 **搜索** |
+| 遍历结果 | 点击 **▲** / **▼** 在匹配结果间跳转 |
+| 提取匹配 | 点击 **提取** 打开所有匹配结果的批量视图 |
+| 正则搜索 | 勾选 **正则** 复选框 |
+| 区分大小写 | 勾选 **区分大小写** 复选框 |
+| 自动换行 | 勾选 **换行** 复选框，或菜单 → 视图 → 自动换行 |
+| 跳转行号 | 在 **跳转** 输入框中输入行号后按回车 |
+| 复制文本 | 选中一行后按 Ctrl+C |
+| 快速滚动 | 按住 Shift + 鼠标滚轮，每次跳转 100 行 |
+| 切换语言 | 菜单 → 语言 → English / 中文 |
 
-## Tech Stack
+## 技术栈
 
-- **Framework:** WPF on .NET 8
-- **File I/O:** `MemoryMappedFile` + line index for efficient large file access
-- **Virtualization:** Custom `IList` implementation with LRU cache (500 items)
-- **Localization:** Runtime `XamlReader.Load` for language resource dictionaries
-- **Highlighting:** Custom `HighlightTextBlock` control with inline text highlighting
+- **框架：** WPF (.NET 8)
+- **文件读取：** `MemoryMappedFile` + 行索引，高效访问大文件
+- **虚拟化：** 自定义 `IList` 实现，LRU 缓存（500 项）
+- **本地化：** 运行时 `XamlReader.Load` 加载语言资源字典
+- **高亮：** 自定义 `HighlightTextBlock` 控件，内联文本高亮
 
-## Project Structure
+## 项目结构
 
 ```
 LogViewer/
-├── App.xaml / App.xaml.cs          # Application entry, language loading
-├── MainWindow.xaml / .cs           # Main window UI and logic
-├── ExtractWindow.xaml / .cs        # Search extract popup
+├── App.xaml / App.xaml.cs          # 应用入口，语言加载
+├── MainWindow.xaml / .cs           # 主窗口界面与逻辑
+├── ExtractWindow.xaml / .cs        # 搜索提取弹窗
 ├── Controls/
-│   └── HighlightTextBlock.cs       # Custom text block with search highlighting
+│   └── HighlightTextBlock.cs       # 自定义文本块，搜索高亮
 ├── Models/
-│   ├── LogLine.cs                  # Log line model with level detection
-│   ├── SearchResult.cs             # Search result model
-│   └── SearchState.cs              # Shared search state for binding
+│   ├── LogLine.cs                  # 日志行模型，含级别检测
+│   ├── SearchResult.cs             # 搜索结果模型
+│   └── SearchState.cs              # 共享搜索状态，用于绑定
 ├── Services/
-│   ├── LargeFileReader.cs          # Memory-mapped file reader with index
-│   └── VirtualLogLineList.cs       # Virtualized list with LRU cache
+│   ├── LargeFileReader.cs          # 内存映射文件读取器，含索引构建
+│   └── VirtualLogLineList.cs       # LRU 缓存虚拟化列表
 ├── Languages/
-│   ├── en.xaml                     # English resource dictionary
-│   └── zh.xaml                     # Chinese resource dictionary
-├── app.ico                         # Application icon
+│   ├── en.xaml                     # 英文资源字典
+│   └── zh.xaml                     # 中文资源字典
+├── app.ico                         # 应用图标
 └── LogViewer.csproj
 ```
 
-## License
+## 许可证
 
 MIT
