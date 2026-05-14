@@ -58,7 +58,7 @@
                   BorderThickness="0" FontFamily="Consolas" FontSize="13"
                   VirtualizingPanel.IsVirtualizing="True"
                   VirtualizingPanel.VirtualizationMode="Recycling"
-                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   SelectionChanged="ResultListView_SelectionChanged"
                   MouseDoubleClick="ResultListView_MouseDoubleClick">
             <ListView.ContextMenu>
@@ -81,7 +81,7 @@
                             <TextBlock Text="Line" Foreground="#666666" FontWeight="Normal"/>
                         </GridViewColumn.Header>
                     </GridViewColumn>
-                    <GridViewColumn Width="1500">
+                    <GridViewColumn>
                         <GridViewColumn.Header>
                             <TextBlock Text="Content" Foreground="#666666" FontWeight="Normal"/>
                         </GridViewColumn.Header>
@@ -92,6 +92,7 @@
                                            HighlightPattern="{Binding Pattern, Source={StaticResource ExtractSearchState}}"
                                            UseRegex="{Binding UseRegex, Source={StaticResource ExtractSearchState}}"
                                            CaseSensitive="{Binding CaseSensitive, Source={StaticResource ExtractSearchState}}"
+                                           TextWrapping="Wrap"
                                            TextOptions.TextFormattingMode="Display"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
