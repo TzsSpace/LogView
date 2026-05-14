@@ -132,7 +132,21 @@ public partial class ExtractWindow : Window
 
     private void ResultListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        // Future: could show preview
+        if (ResultListView.SelectedItem is LogLine line)
+        {
+            DetailText.Text = line.Text;
+            DetailBar.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            DetailBar.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void CopyLine_Click(object sender, RoutedEventArgs e)
+    {
+        if (ResultListView.SelectedItem is LogLine line)
+            Clipboard.SetText(line.Text);
     }
 
     private void ResultListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)

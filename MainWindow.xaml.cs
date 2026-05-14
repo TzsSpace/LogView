@@ -38,8 +38,48 @@ public partial class MainWindow : Window
 
     private void OnCopy(object sender, ExecutedRoutedEventArgs e)
     {
+        CopySelectedLine();
+    }
+
+    private void CopyLine_Click(object sender, RoutedEventArgs e)
+    {
+        CopySelectedLine();
+    }
+
+    private void CopySelectedLine()
+    {
         if (LogListView.SelectedItem is LogLine line)
             Clipboard.SetText(line.Text);
+    }
+
+    private void CloseDetail_Click(object sender, MouseButtonEventArgs e)
+    {
+        ShowDetailBar(false);
+    }
+
+    private void DetailSelectAll_Click(object sender, RoutedEventArgs e)
+    {
+        DetailText.SelectAll();
+    }
+
+    private void ShowDetailBar(bool show)
+    {
+        if (show)
+        {
+            DetailBar.Visibility = Visibility.Visible;
+            DetailSplitter.Visibility = Visibility.Visible;
+            DetailRow.Height = new GridLength(100);
+            DetailRow.MinHeight = 40;
+            DetailRow.MaxHeight = 400;
+        }
+        else
+        {
+            DetailBar.Visibility = Visibility.Collapsed;
+            DetailSplitter.Visibility = Visibility.Collapsed;
+            DetailRow.Height = new GridLength(0);
+            DetailRow.MinHeight = 0;
+            DetailRow.MaxHeight = 0;
+        }
     }
 
     #region Language
@@ -179,7 +219,6 @@ public partial class MainWindow : Window
         if (string.IsNullOrEmpty(pattern)) return;
         if (!_reader.IsOpen) return;
 
-        // Update highlight state for visible rows
         _searchState.Pattern = pattern;
         _searchState.UseRegex = RegexCheck.IsChecked == true;
         _searchState.CaseSensitive = CaseCheck.IsChecked == true;
@@ -408,7 +447,7 @@ public partial class MainWindow : Window
         var template = new DataTemplate();
 
         var hlb = new FrameworkElementFactory(typeof(HighlightTextBlock));
-        hlb.SetValue(HighlightTextBlock.TextProperty, new Binding("Text") { Mode = BindingMode.OneWay });
+        hlb.SetValue(HighlightTextBlock.ContentTextProperty, new Binding("Text") { Mode = BindingMode.OneWay });
         hlb.SetValue(HighlightTextBlock.ForegroundProperty, new Binding("ForegroundBrush"));
         hlb.SetValue(HighlightTextBlock.HighlightPatternProperty, new Binding("Pattern") { Source = _searchState });
         hlb.SetValue(HighlightTextBlock.UseRegexProperty, new Binding("UseRegex") { Source = _searchState });
@@ -458,7 +497,18 @@ public partial class MainWindow : Window
     private void LogListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (LogListView.SelectedIndex >= 0)
+        {
             StatusText.Text = $"{L("Status_Line")} {LogListView.SelectedIndex + 1} / {_reader.LineCount:N0}";
+            if (LogListView.SelectedItem is LogLine line)
+            {
+                DetailText.Text = line.Text;
+                ShowDetailBar(true);
+            }
+        }
+        else
+        {
+            ShowDetailBar(false);
+        }
     }
 
     private void LogListView_PreviewMouseWheel(object sender, MouseWheelEventArgs e)

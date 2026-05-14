@@ -9,6 +9,7 @@
     <sys:String x:Key="Menu_Language_ZH">中文</sys:String>
     <sys:String x:Key="Menu_View">视图</sys:String>
     <sys:String x:Key="Menu_View_Wrap">自动换行</sys:String>
+    <sys:String x:Key="Menu_Copy">复制</sys:String>
     <sys:String x:Key="Toolbar_Open">打开</sys:String>
     <sys:String x:Key="Toolbar_Search">搜索</sys:String>
     <sys:String x:Key="Toolbar_Prev">▲</sys:String>

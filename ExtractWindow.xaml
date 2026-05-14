@@ -18,6 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Top bar: search + batch size -->
@@ -60,6 +61,11 @@
                   ScrollViewer.HorizontalScrollBarVisibility="Auto"
                   SelectionChanged="ResultListView_SelectionChanged"
                   MouseDoubleClick="ResultListView_MouseDoubleClick">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="复制" Click="CopyLine_Click" InputGestureText="Ctrl+C"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
             <ListView.Resources>
                 <Style TargetType="ListViewItem">
                     <Setter Property="Background" Value="Transparent"/>
@@ -81,7 +87,7 @@
                         </GridViewColumn.Header>
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <local:HighlightTextBlock Text="{Binding Text, Mode=OneWay}"
+                                <local:HighlightTextBlock ContentText="{Binding Text, Mode=OneWay}"
                                            Foreground="{Binding ForegroundBrush}"
                                            HighlightPattern="{Binding Pattern, Source={StaticResource ExtractSearchState}}"
                                            UseRegex="{Binding UseRegex, Source={StaticResource ExtractSearchState}}"
@@ -94,8 +100,18 @@
             </ListView.View>
         </ListView>
 
+        <!-- Detail Bar (selectable text) -->
+        <Border Grid.Row="2" Background="#FAFAFA" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                x:Name="DetailBar" Visibility="Collapsed">
+            <TextBox x:Name="DetailText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                     Foreground="#333333" FontFamily="Consolas" FontSize="13"
+                     TextWrapping="Wrap" MaxHeight="80" Padding="6,4"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                     Focusable="True"/>
+        </Border>
+
         <!-- Bottom bar: pagination -->
-        <Border Grid.Row="2" Background="#F3F3F3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="8,6">
+        <Border Grid.Row="3" Background="#F3F3F3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="8,6">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button x:Name="PrevBatchBtn" Content="上一批" Click="PrevBatch_Click"

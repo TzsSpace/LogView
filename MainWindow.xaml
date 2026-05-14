@@ -71,6 +71,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="0" x:Name="SearchPanelRow" MinHeight="0" MaxHeight="0"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0" x:Name="DetailRow" MinHeight="0" MaxHeight="0"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Row 0: Menu Bar -->
@@ -140,6 +142,11 @@
                   ScrollViewer.HorizontalScrollBarVisibility="Auto"
                   SelectionChanged="LogListView_SelectionChanged"
                   PreviewMouseWheel="LogListView_PreviewMouseWheel">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{DynamicResource Menu_Copy}" Click="CopyLine_Click" InputGestureText="Ctrl+C"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
             <ListView.Resources>
                 <Style TargetType="ListViewItem">
                     <Setter Property="Background" Value="Transparent"/>
@@ -206,7 +213,7 @@
                         </GridViewColumn.Header>
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <local:HighlightTextBlock Text="{Binding Text, Mode=OneWay}"
+                                <local:HighlightTextBlock ContentText="{Binding Text, Mode=OneWay}"
                                            Foreground="{Binding ForegroundBrush}"
                                            HighlightPattern="{Binding Pattern, Source={StaticResource SearchState}}"
                                            UseRegex="{Binding UseRegex, Source={StaticResource SearchState}}"
@@ -260,8 +267,35 @@
             </ListView>
         </Grid>
 
-        <!-- Row 5: Status Bar -->
-        <Border Grid.Row="5" Background="#F3F3F3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="8,3">
+        <!-- Row 5: Detail splitter -->
+        <GridSplitter Grid.Row="5" Height="5" Background="#CCCCCC"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                      Cursor="SizeNS" x:Name="DetailSplitter" Visibility="Collapsed"/>
+
+        <!-- Row 6: Detail Bar (selectable text) -->
+        <Border Grid.Row="6" Background="#FAFAFA" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                x:Name="DetailBar" Visibility="Collapsed">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="✕" Foreground="#999999" FontSize="12"
+                           VerticalAlignment="Top" Margin="4,2,6,0" Cursor="Hand"
+                           MouseDown="CloseDetail_Click" ToolTip="关闭"/>
+                <TextBox x:Name="DetailText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                         Foreground="#333333" FontFamily="Consolas" FontSize="13"
+                         TextWrapping="Wrap" Padding="6,4"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                         Focusable="True" AcceptsReturn="True">
+                    <TextBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{DynamicResource Menu_Copy}" Command="ApplicationCommands.Copy"/>
+                            <MenuItem Header="全选" Click="DetailSelectAll_Click"/>
+                        </ContextMenu>
+                    </TextBox.ContextMenu>
+                </TextBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Row 7: Status Bar -->
+        <Border Grid.Row="7" Background="#F3F3F3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="8,3">
             <DockPanel>
                 <TextBlock x:Name="StatusText" Foreground="#666666" DockPanel.Dock="Left"
                            Text="{DynamicResource Status_Drop}"/>
